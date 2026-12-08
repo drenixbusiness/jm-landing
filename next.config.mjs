@@ -12,6 +12,13 @@ const nextConfig = {
     // Ship the CSS inside the HTML: one less render-blocking request before the first paint.
     inlineCss: true,
   },
+  turbopack: {
+    resolveAlias: {
+      // Next's legacy polyfills (see lib/no-polyfills.js): browser bundle only.
+      '../build/polyfills/polyfill-module': { browser: './lib/no-polyfills.js' },
+      'next/dist/build/polyfills/polyfill-module': { browser: './lib/no-polyfills.js' },
+    },
+  },
   async headers() {
     return ['/assets/:path*', '/images/:path*', '/maplibre/:path*'].map((source) => ({
       source,

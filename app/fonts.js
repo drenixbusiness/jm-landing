@@ -6,7 +6,9 @@ import { Barlow, Barlow_Condensed, JetBrains_Mono, Overpass } from 'next/font/go
 // No 500: it was used by one small caption, and every weight here is one more preloaded file.
 export const barlow = Barlow({ subsets: ['latin'], weight: ['400', '600', '700'], display: 'swap', variable: '--ff-barlow' });
 export const barlowCondensed = Barlow_Condensed({ subsets: ['latin'], weight: ['700', '800'], display: 'swap', variable: '--ff-barlow-condensed' });
-export const jetbrainsMono = JetBrains_Mono({ subsets: ['latin'], weight: ['500', '700'], display: 'swap', variable: '--ff-mono', preload: false });
+// Mono is above the fold on every page (hero eyebrow). Without a preload it was found only after the
+// CSS was parsed: an HTML → font request chain that Lighthouse reports. Both weights share one file.
+export const jetbrainsMono = JetBrains_Mono({ subsets: ['latin'], weight: ['500', '700'], display: 'swap', variable: '--ff-mono' });
 export const overpass = Overpass({ subsets: ['latin'], weight: ['700', '800'], display: 'swap', variable: '--ff-overpass', preload: false });
 
 export const fontVars = [barlow, barlowCondensed, jetbrainsMono, overpass].map((f) => f.variable).join(' ');

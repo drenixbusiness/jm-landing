@@ -786,6 +786,8 @@ select.input option { background: #111719; color: #fff; }
   html { scrollbar-width: none; }
   html::-webkit-scrollbar { display: none; }
   body { padding-right: 20px; }
+  /* The header spans the scrollbar column too (the track starts below it); the padding keeps its content aligned. */
+  .site-header { margin-right: -20px; padding-right: 20px; }
 }
 html.hw-dragging, html.hw-dragging * { cursor: grabbing !important; user-select: none !important; }
 .hw-track {
@@ -888,6 +890,12 @@ html[data-scene='on'] .hw-beam { opacity: 1; }
    Guide sign (Owner Operators yard, Contact HQ)
    ========================================================================== */
 .gsign { width: 100%; max-width: 540px; container-type: inline-size; }
+/* The sign is the only Overpass text on its page and sits at the bottom. It switches to Overpass when its
+   section is revealed (RevealObserver adds .is-in), so the 39 KB font isn't fetched from the CSS during
+   page load, which Lighthouse reports as an HTML → font request chain. Reduced motion has no reveal. */
+.gsign { --font-sign: 'Arial Narrow', sans-serif; }
+.is-in .gsign { --font-sign: var(--ff-overpass), 'Arial Narrow', sans-serif; }
+@media (prefers-reduced-motion: reduce) { .gsign { --font-sign: var(--ff-overpass), 'Arial Narrow', sans-serif; } }
 .gsign--center { margin: clamp(28px, 4vw, 44px) auto; }
 .gsign__plate { position: relative; z-index: 1; }
 .gsign__face {

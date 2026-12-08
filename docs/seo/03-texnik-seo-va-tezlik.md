@@ -62,6 +62,17 @@ Eski build'da TBT nima uchun shunchalik katta edi: PageSpeed serverlarida GPU yo
 8. **Accessibility**: havolalar tagiga chizilgan, yulduzchalar reytingi `aria-label` bilan.
 9. **Watchdog**: qurilma 2 marta ketma-ket 2 soniya davomida 10 fps dan past ishlasa, sahna o'zini to'xtatadi.
 
+### 3-bosqich (deploydan keyingi PageSpeed tavsiyalari)
+
+1. **Legacy JavaScript (14 KiB):** Next.js'ning eski brauzerlar uchun polyfill'lari (`trimStart`, `flat`, `at`, `Object.hasOwn` …) o'chirildi. Ular `next.config.mjs` → `turbopack.resolveAlias` orqali bo'sh `lib/no-polyfills.js` bilan almashtirildi. Next 16 qo'llab-quvvatlaydigan hamma brauzerda bu funksiyalar o'zida bor.
+2. **Network dependency tree:** HTML → shrift zanjiri olib tashlandi:
+   - JetBrains Mono (hero'dagi yozuv) endi preload qilinadi;
+   - `/owner-operators` pastidagi yo'l belgisi Overpass shriftiga faqat bo'lim ko'ringanda o'tadi.
+
+   Natija: hamma sahifada CSS orqali so'raladigan shrift yo'q.
+3. **Header'ning o'ng chetidagi bo'shliq:** desktop'dagi "highway" scrollbar uchun ajratilgan 20 px ustun header ostida bo'sh qolardi. Endi header shu ustunni ham qoplaydi.
+4. **Reduce unused JavaScript (~27 KiB):** bu React DOM'ning o'zi (framework chunk'ning 203 KB'i). Yana ~16–24 KiB Next router kodi. Bu kod sahifa yuklanayotganda ishlamaydi, lekin keyinchalik hodisalar va navigatsiya uchun kerak. Uni olib tashlab bo'lmaydi: buning uchun React/Next'dan voz kechish kerak bo'lardi. Audit "Unscored", ya'ni ballga ta'sir qilmaydi.
+
 Test uchun parametrlar: `?scene=off`, `?scene=lite`, `?scene=full`. Bular sahnani darhol, interaksiyasiz ishga tushiradi.
 
 ## O'lchovlar — PageSpeed sharoitiga yaqin
