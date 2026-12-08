@@ -1,6 +1,7 @@
 import { EMAIL } from '@/lib/site';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata = { title: 'Terms and Conditions', description: 'Cookie policy and SMS messaging terms for Joshua Meuzelaar LLC.' };
+export const metadata = pageMeta({ title: 'Terms and Conditions', description: 'Cookie policy and SMS messaging terms for Joshua Meuzelaar LLC.', path: '/terms-and-conditions' });
 
 export default function Terms() {
   return (

@@ -152,7 +152,7 @@ export default function CalcSettlement() {
             </div>
             <div className="stub">
               <div className="stub__head">
-                <img src="/assets/jm-lockup.png" alt="Joshua Meuzelaar Express Trucking" width="1629" height="312" />
+                <img src="/assets/jm-lockup-full.webp" alt="Joshua Meuzelaar Express Trucking" width="1629" height="312" loading="lazy" />
                 <div className="stub__title">
                   SETTLEMENT STATEMENT
                   <small className="tnum">No. JM-{wk ? `${wk.year}-${wk.week}` : '————'}</small>

@@ -4,13 +4,16 @@ import PreTrip from '@/components/PreTrip';
 import Mile from '@/components/Mile';
 import GuideSign from '@/components/GuideSign';
 import { DownloadIcon, PhoneIcon } from '@/components/Icons';
+import JsonLd from '@/components/JsonLd';
 import { PHONE_OO, PHONE_OO_2, PRESENTATION_PDF, YARD_ADDRESS } from '@/lib/site';
+import { ownerOperatorJobLd, pageMeta } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Owner Operator Opportunity',
+export const metadata = pageMeta({
+  title: 'Dry Van Owner Operator Jobs — Lease On, 88% of Gross',
   description:
-    'Earn $9,000–$14,000/week as an owner-operator with Joshua Meuzelaar LLC. $2.80–$4.00 per mile, 12% dispatch, no trailer fee, no escrow. Yard in Oswego, IL.',
-};
+    'Lease on as a dry van owner operator: $9,000–$14,000/week gross, $2.80–$4.00 per mile, 12% dispatch, no trailer fee, no escrow, non-forced dispatch. Runs across the 48 states.',
+  path: '/owner-operators',
+});
 
 const DEDUCTIONS = [['Dispatch', '12%'], ['Insurance', '$400'], ['ELD', '$65'], ['IFTA', '$35']];
 const WHY = [
@@ -25,6 +28,7 @@ const WHY = [
 export default function OwnerOperators() {
   return (
     <>
+      <JsonLd data={ownerOperatorJobLd()} />
       <Hud />
       <section id="top" className="hero">
         <div className="container hero__grid">

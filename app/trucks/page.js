@@ -2,18 +2,23 @@ import TruckCatalog from '@/components/TruckCatalog';
 import { PhoneIcon } from '@/components/Icons';
 import { getTrucks } from '@/lib/trucks';
 import { PHONE_MAIN } from '@/lib/site';
+import JsonLd from '@/components/JsonLd';
+import { companyDriverJobLd, pageMeta } from '@/lib/seo';
 
 export const revalidate = 600;
 
-export const metadata = {
-  title: 'Truck Catalog',
-  description: 'Browse available Volvo, Peterbilt, International and Freightliner trucks at Joshua Meuzelaar LLC. See photos, pay and location, then call recruiting.',
-};
+export const metadata = pageMeta({
+  title: 'CDL-A Truck Driver Jobs — Dry Van, Percentage Pay',
+  description:
+    'CDL-A company driver jobs in Volvo, Peterbilt, International and Freightliner trucks. Percentage-of-gross pay weekly, no touch freight, transportation to the truck covered.',
+  path: '/trucks',
+});
 
 export default async function TrucksPage() {
   const trucks = await getTrucks();
   return (
     <div className="solid-page">
+      <JsonLd data={companyDriverJobLd(trucks)} />
       <section className="trucks-hero">
         <div className="container trucks-hero__grid">
           <div>

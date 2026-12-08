@@ -1,11 +1,13 @@
 import MultiStepForm from '@/components/MultiStepForm';
 import { CheckIcon } from '@/components/Icons';
 import { PHONE_MAIN, SMS_CONSENT } from '@/lib/site';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Driver Application',
+export const metadata = pageMeta({
+  title: 'Truck Driver Application — Apply in 3 Steps',
   description: 'Apply to drive with Joshua Meuzelaar LLC in three steps: contact details, your truck, and your CDL. Weekly pay with direct deposit every Friday.',
-};
+  path: '/apply',
+});
 
 const STATES = ['Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California', 'Colorado', 'Connecticut', 'Delaware', 'Florida', 'Georgia', 'Hawaii', 'Idaho', 'Illinois', 'Indiana', 'Iowa', 'Kansas', 'Kentucky', 'Louisiana', 'Maine', 'Maryland', 'Massachusetts', 'Michigan', 'Minnesota', 'Mississippi', 'Missouri', 'Montana', 'Nebraska', 'Nevada', 'New Hampshire', 'New Jersey', 'New Mexico', 'New York', 'North Carolina', 'North Dakota', 'Ohio', 'Oklahoma', 'Oregon', 'Pennsylvania', 'Rhode Island', 'South Carolina', 'South Dakota', 'Tennessee', 'Texas', 'Utah', 'Vermont', 'Virginia', 'Washington', 'West Virginia', 'Wisconsin', 'Wyoming'];
 

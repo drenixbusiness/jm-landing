@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import 'maplibre-gl/dist/maplibre-gl.css';
 import { ADDRESS } from '@/lib/site';
 
 // Office map: dark CARTO basemap re-tinted to the site palette, with the Lombard HQ as a road-sign marker.
@@ -54,7 +53,8 @@ export default function NetworkMap() {
       started = true;
       setState('loading');
       try {
-        const mod = await import('maplibre-gl');
+        // The stylesheet travels with the library, so pages never inline MapLibre's ~80 KB of CSS up front.
+        const [mod] = await Promise.all([import('maplibre-gl'), import('maplibre-gl/dist/maplibre-gl.css')]);
         const maplibregl = mod.default || mod;
         if (disposed) return;
         maplibregl.setWorkerUrl?.('/maplibre/maplibre-gl-worker.mjs');

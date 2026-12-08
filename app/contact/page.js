@@ -3,13 +3,15 @@ import Mile from '@/components/Mile';
 import DispatchBoard from '@/components/DispatchBoard';
 import { FacebookIcon, InstagramIcon, MailIcon, PhoneIcon, PinIcon } from '@/components/Icons';
 import { ADDRESS, EMAIL, FACEBOOK, INSTAGRAM, PHONE_MAIN } from '@/lib/site';
+import { pageMeta } from '@/lib/seo';
 
 const DIRECTIONS = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ADDRESS)}`;
 
-export const metadata = {
-  title: 'Contact',
+export const metadata = pageMeta({
+  title: 'Contact — 24/7 Dispatch & Driver Recruiting',
   description: 'Call Joshua Meuzelaar LLC any time 24/7 at +1 331 264 4343. Dispatch, recruiting and HR in Lombard, IL.',
-};
+  path: '/contact',
+});
 
 const HISTORY = [
   ['Foundation and Early Years', 'Joshua Meuzelaar was founded in 2020 with the goal of providing high-quality logistics services. Our company began as a small firm with a big vision: to transform the perception of freight and logistics by implementing innovative solutions and creating the best conditions for our clients.'],

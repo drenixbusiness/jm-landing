@@ -1,11 +1,14 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import QuestionForm from '@/components/QuestionForm';
 import NetworkMap from '@/components/NetworkMap';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata = {
-  title: 'About Us',
-  description: 'Founded in 2020, Joshua Meuzelaar LLC serves the logistics needs of the Midwestern and Southern United States with dry van transportation.',
-};
+export const metadata = pageMeta({
+  title: 'About Us — Dry Van Trucking Company in Illinois',
+  description: 'Founded in 2020 in Lombard, Illinois, Joshua Meuzelaar LLC is a dry van trucking company working with owner operators and CDL-A drivers across the United States.',
+  path: '/about',
+});
 
 const STORY = [
   {
@@ -59,7 +62,7 @@ export default function About() {
           <div className="container">
             <div className={`glass panel story ${i % 2 ? 'story--flip' : ''}`} data-reveal>
               <div className="photo-pair">
-                {s.imgs.map(([src, alt]) => <img key={src} src={src} alt={alt} width="1024" height="1024" loading="lazy" />)}
+                {s.imgs.map(([src, alt]) => <Image key={src} src={src} alt={alt} width={1024} height={1024} sizes="(min-width: 960px) 300px, 46vw" />)}
               </div>
               <div>
                 <div className="story__num tnum" aria-hidden="true">0{i + 1}</div>

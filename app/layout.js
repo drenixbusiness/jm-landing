@@ -5,22 +5,26 @@ import Footer from '@/components/Footer';
 import SceneBackground from '@/components/SceneBackground';
 import RevealObserver from '@/components/RevealObserver';
 import HighwayScrollbar from '@/components/HighwayScrollbar';
+import JsonLd from '@/components/JsonLd';
 import ChristmasTheme from '@/christmas/ChristmasTheme';
+import { OG_IMAGE, SITE_NAME, SITE_URL, organizationLd } from '@/lib/seo';
+import { fontVars, overpass } from './fonts';
 import './globals.css';
 import '@/christmas/christmas.css';
 
-const FONTS =
-  'https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700;800&family=JetBrains+Mono:wght@500;700&family=Overpass:wght@700;800&display=swap';
-
 export const metadata = {
-  metadataBase: new URL('https://joshua-llc.com'),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Reliable Logistics Solutions by Joshua Meuzelaar LLC - Your Trusted Partner in Freight Transportation',
-    template: '%s · Joshua Meuzelaar LLC',
+    default: 'Owner Operator & CDL-A Truck Driver Jobs | Joshua Meuzelaar LLC',
+    template: '%s | Joshua Meuzelaar LLC',
   },
   description:
-    'Joshua Meuzelaar LLC is a dry van carrier recruiting owner-operators and drivers across the United States. Weekly pay, 24/7 dispatch, no trailer fee and no escrow.',
-  icons: { icon: '/assets/jm-mark.png' },
+    'Joshua Meuzelaar LLC is a dry van carrier recruiting owner-operators and CDL-A drivers across the 48 states. Weekly pay, 24/7 dispatch, no trailer fee and no escrow.',
+  applicationName: SITE_NAME,
+  openGraph: { type: 'website', locale: 'en_US', siteName: SITE_NAME, images: [OG_IMAGE] },
+  twitter: { card: 'summary_large_image', images: [OG_IMAGE.url] },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },
+  // Icons come from app/icon.png + app/apple-icon.png; the share image is public/og-image.jpg.
 };
 
 export const viewport = {
@@ -37,16 +41,12 @@ const glbExists = () => fs.existsSync(path.join(process.cwd(), 'public', 'assets
 export default function RootLayout({ children }) {
   const hasGlb = glbExists();
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link rel="stylesheet" href={FONTS} />
-      </head>
+    <html lang="en" className={fontVars}>
       <body>
+        <JsonLd data={organizationLd()} />
         <a className="skip-link" href="#main">Skip to content</a>
         <ChristmasTheme />
-        <SceneBackground glbUrl={GLB_URL} signFont="Overpass" />
+        <SceneBackground glbUrl={GLB_URL} signFont={overpass.style.fontFamily} />
         <Header />
         <main id="main" className="page">{children}</main>
         <Footer hasGlb={hasGlb} />

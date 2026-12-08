@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "jm-landing", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 3030 }
+    { "name": "jm-landing", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 3030 },
+    { "name": "jm-landing-prod", "runtimeExecutable": "npx", "runtimeArgs": ["next", "start", "-p", "3031"], "port": 3031 }
   ]
 }

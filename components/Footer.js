@@ -8,7 +8,7 @@ export default function Footer({ hasGlb }) {
       <div className="container">
         <div className="site-footer__grid">
           <div>
-            <img src="/assets/jm-lockup-white.png" alt="Joshua Meuzelaar Express Trucking" className="site-footer__logo" width="1629" height="312" loading="lazy" />
+            <img src="/assets/jm-lockup-white.webp" alt="Joshua Meuzelaar Express Trucking" className="site-footer__logo" width="585" height="112" loading="lazy" />
             <p className="muted">Dry van transportation across the United States since 2020.</p>
           </div>
           <div>

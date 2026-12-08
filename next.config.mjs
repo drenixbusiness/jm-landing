@@ -1,8 +1,23 @@
 /** @type {import('next').NextConfig} */
 const pages = ['owner-operators', 'trucks', 'jobs', 'about', 'contact', 'apply'];
 
+// /public files have no content hash in their names, so they get a long-but-not-forever cache
+// that is revalidated in the background.
+const STATIC_CACHE = 'public, max-age=2592000, stale-while-revalidate=604800';
+
 const nextConfig = {
   reactStrictMode: true,
+  poweredByHeader: false,
+  experimental: {
+    // Ship the CSS inside the HTML: one less render-blocking request before the first paint.
+    inlineCss: true,
+  },
+  async headers() {
+    return ['/assets/:path*', '/images/:path*', '/maplibre/:path*'].map((source) => ({
+      source,
+      headers: [{ key: 'Cache-Control', value: STATIC_CACHE }],
+    }));
+  },
   images: {
     // Truck photos are 300–500 KB originals; the optimizer serves phone-sized AVIF/WebP instead.
     remotePatterns: [

@@ -23,10 +23,11 @@
   --error: #ff9a9a;
 
 
-  --font-body: 'Barlow', system-ui, sans-serif;
-  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-  --font-sign: 'Overpass', 'Arial Narrow', sans-serif;
+  /* --ff-* come from next/font (app/fonts.js) and already include a metric-matched fallback. */
+  --font-body: var(--ff-barlow), system-ui, sans-serif;
+  --font-display: var(--ff-barlow-condensed), 'Arial Narrow', sans-serif;
+  --font-mono: var(--ff-mono), ui-monospace, monospace;
+  --font-sign: var(--ff-overpass), 'Arial Narrow', sans-serif;
   --header-h: 64px;
   --gutter: clamp(16px, 4vw, 48px);
   --radius: 16px;
@@ -214,8 +215,8 @@ h3, .h3 { font-size: clamp(22px, 2.2vw, 30px); line-height: 0.95; }
 .site-header { position: sticky; top: 0; z-index: 50; background: #0a7f6f; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3); }
 .site-header__bar { max-width: 1320px; margin-inline: auto; padding: 10px clamp(16px, 4vw, 48px); display: flex; align-items: center; gap: 12px; min-height: 64px; }
 .site-header__logo { display: flex; align-items: center; flex: none; }
+.site-header__logo picture { display: contents; }
 .site-header__logo img { height: clamp(30px, 3vw, 38px); width: auto; }
-.site-header__logo .logo-mark { display: none; height: 32px; }
 .site-nav { display: none; gap: 2px; margin-left: clamp(8px, 1.5vw, 24px); }
 .site-nav__link { color: #fff; font-weight: 600; font-size: 15px; padding: 8px 11px; border-radius: 5px; white-space: nowrap; }
 .site-nav__link:hover { background: #086b5e; color: #fff; }
@@ -244,8 +245,7 @@ h3, .h3 { font-size: clamp(22px, 2.2vw, 30px); line-height: 0.95; }
   .burger, .drawer, .drawer[data-open='true'] { display: none; }
 }
 @media (max-width: 559px) {
-  .site-header__logo .logo-full { display: none; }
-  .site-header__logo .logo-mark { display: block; }
+  .site-header__logo img { height: 32px; }
 }
 @media (max-width: 380px) { .site-header .btn-sm { padding-inline: 12px; font-size: 14px; } }
 
@@ -309,6 +309,8 @@ select.input option { background: #111719; color: #fff; }
 .check input:checked + .check__box::after { content: ''; width: 6px; height: 11px; border: solid #05332e; border-width: 0 3px 3px 0; transform: translateY(-1px) rotate(45deg); }
 .check input:focus-visible + .check__box { outline: 2px solid #1fbf8f; outline-offset: 2px; }
 .check__text { font-size: 13px; line-height: 1.5; color: var(--muted); }
+/* Links inside running text are underlined, not told apart by colour alone (WCAG 1.4.1). */
+.check__text a, .legal a { text-decoration: underline; text-underline-offset: 2px; }
 .unit-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
 .mform__actions { display: flex; gap: 12px; margin-top: 24px; }
 .mform__go { flex: 1; }
@@ -500,7 +502,7 @@ select.input option { background: #111719; color: #fff; }
 .stub__head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-start; border-bottom: 2px solid #1d2326; padding-bottom: 14px; margin-bottom: 14px; }
 .stub__head img { height: 34px; width: auto; }
 .stub__title { font-family: var(--font-mono); font-weight: 700; letter-spacing: 0.12em; font-size: 12.5px; text-align: right; }
-.stub__title small { display: block; font-weight: 500; color: #5b6366; letter-spacing: 0.04em; }
+.stub__title small { display: block; font-weight: 400; color: #5b6366; letter-spacing: 0.04em; }
 .stub__tag { display: inline-block; margin-top: 6px; background: #0a7f6f; color: #fff; font-size: 10.5px; padding: 3px 7px; border-radius: 4px; letter-spacing: 0.12em; }
 .stub table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .stub th { text-align: left; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; color: #5b6366; font-weight: 700; padding: 6px 4px; border-bottom: 1px solid #d6d6cf; }
@@ -778,9 +780,13 @@ select.input option { background: #111719; color: #fff; }
 /* ==========================================================================
    Desktop scrollbar: a vertical highway with the truck as the thumb
    ========================================================================== */
-html.hw-scroll { scrollbar-width: none; }
-html.hw-scroll::-webkit-scrollbar { display: none; }
-html.hw-scroll body { padding-right: 20px; }
+/* Same media query as HighwayScrollbar's DESKTOP, applied from the first paint: toggling it from JS
+   after hydration changed the page width and nudged the whole layout sideways (layout shift). */
+@media (pointer: fine) and (min-width: 1024px) {
+  html { scrollbar-width: none; }
+  html::-webkit-scrollbar { display: none; }
+  body { padding-right: 20px; }
+}
 html.hw-dragging, html.hw-dragging * { cursor: grabbing !important; user-select: none !important; }
 .hw-track {
   position: fixed;
@@ -1002,9 +1008,11 @@ a.ctile--call:hover { border-color: #fff; }
 .dboard { padding: clamp(20px, 2.6vw, 30px); display: grid; gap: 18px; }
 .dboard__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
 .dboard__live { display: inline-flex; align-items: center; gap: 9px; padding: 7px 12px; border-radius: 999px; background: rgba(31, 191, 143, 0.12); border: 1px solid rgba(31, 191, 143, 0.4); font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
-.dboard__live i { width: 8px; height: 8px; border-radius: 50%; background: #1fbf8f; box-shadow: 0 0 0 0 rgba(31, 191, 143, 0.6); animation: dbPulse 1.8s ease-out infinite; }
-@keyframes dbPulse { 0% { box-shadow: 0 0 0 0 rgba(31, 191, 143, 0.6); } 100% { box-shadow: 0 0 0 10px rgba(31, 191, 143, 0); } }
-@media (prefers-reduced-motion: reduce) { .dboard__live i { animation: none; } }
+/* Pulse ring on a pseudo-element: transform + opacity run on the compositor (a box-shadow pulse repaints every frame). */
+.dboard__live i { position: relative; width: 8px; height: 8px; border-radius: 50%; background: #1fbf8f; }
+.dboard__live i::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: rgba(31, 191, 143, 0.6); animation: dbPulse 1.8s ease-out infinite; }
+@keyframes dbPulse { from { transform: scale(1); opacity: 1; } to { transform: scale(3.5); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .dboard__live i::after { animation: none; opacity: 0; } }
 .dboard__clock { display: grid; text-align: right; line-height: 1.15; }
 .dboard__clock b { font-family: var(--font-display); font-weight: 800; font-size: 28px; }
 .dboard__clock small { font-size: 12.5px; color: var(--faint); }

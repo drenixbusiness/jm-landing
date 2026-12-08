@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/IntentLink';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { NAV, PHONE_MAIN } from '@/lib/site';
@@ -36,8 +36,11 @@ export default function Header() {
     <header className="site-header" ref={ref}>
       <div className="site-header__bar">
         <Link href="/" className="site-header__logo" aria-label="Joshua Meuzelaar LLC — Home">
-          <img className="logo-full" src="/assets/jm-lockup-white.png" alt="Joshua Meuzelaar Express Trucking" width="1629" height="312" />
-          <img className="logo-mark" src="/assets/jm-mark-white.png" alt="Joshua Meuzelaar" width="896" height="451" />
+          {/* One <picture> so phones download only the small mark, not both logos. */}
+          <picture>
+            <source media="(max-width: 559px)" srcSet="/assets/jm-mark-white.webp" width="223" height="112" />
+            <img src="/assets/jm-lockup-white.webp" alt="Joshua Meuzelaar Express Trucking" width="585" height="112" fetchPriority="high" />
+          </picture>
           {christmas && <LogoDecor />}
         </Link>
         <nav className="site-nav" aria-label="Main">

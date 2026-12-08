@@ -1,10 +1,13 @@
+import Image from 'next/image';
 import MultiStepForm from '@/components/MultiStepForm';
 import { SMS_CONSENT } from '@/lib/site';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Careers',
+export const metadata = pageMeta({
+  title: 'Trucking Company Careers — Dispatch, HR & Office Jobs',
   description: 'Join the Joshua Meuzelaar team — dispatch, HR, recruiting, safety, fleet, ELD, accounting and IT roles. Apply online in three quick steps.',
-};
+  path: '/jobs',
+});
 
 const WHY = [
   ['Innovative Environment', 'We pride ourselves on being at the forefront of the logistics industry, continuously adopting new technologies and innovative solutions to improve our services.', '/images/dispatcher-office.webp'],
@@ -30,8 +33,8 @@ export default function Jobs() {
             <a href="#apply" className="btn btn-primary" style={{ marginTop: 18 }}>Apply now</a>
           </div>
           <div className="photo-pair">
-            <img src="/images/driver-portrait.webp" alt="Joshua Meuzelaar team member in front of the fleet" width="1024" height="1024" />
-            <img src="/images/office-building.webp" alt="Joshua Meuzelaar office and truck yard" width="1024" height="1024" />
+            <Image src="/images/driver-portrait.webp" alt="Joshua Meuzelaar team member in front of the fleet" width={1024} height={1024} sizes="(min-width: 1024px) 280px, 46vw" priority />
+            <Image src="/images/office-building.webp" alt="Joshua Meuzelaar office and truck yard" width={1024} height={1024} sizes="(min-width: 1024px) 280px, 46vw" priority />
           </div>
         </div>
       </section>
@@ -46,7 +49,7 @@ export default function Jobs() {
             <div className="work-grid">
               {WHY.map(([t, d, img]) => (
                 <article className="card work-card" key={t}>
-                  <img src={img} alt="" width="1400" height="933" loading="lazy" />
+                  <Image src={img} alt="" width={1400} height={933} sizes="(min-width: 1200px) 280px, (min-width: 600px) 45vw, 92vw" />
                   <div>
                     <h3>{t}</h3>
                     <p>{d}</p>

@@ -1,10 +1,10 @@
 // Winter dressing for the 3D highway: snow cover, snow-capped pines, plough drifts, snow on the
 // guardrails and the trailer roof, falling snow, string lights on the trailer and a holiday trailer wrap.
-// applyChristmas(...) is called once by lib/scene/index.js; its update() runs every frame.
+// await applyChristmas(...) is called once by lib/scene/index.js; its update() runs every frame.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RAILS, ROAD_LEN, ROAD_Z0, TREE_TIERS } from '@/lib/scene/world';
-import { ROAD_X0, ROAD_X1, loadImage, radialTexture, rng } from '@/lib/scene/textures';
+import { ROAD_X0, ROAD_X1, loadImage, radialTexture, rng, yieldMain } from '@/lib/scene/textures';
 import { BULBS, christmasTrailerRear, christmasTrailerSide, paintSnowField, paintSnowShoulder, roadDriftTexture } from './textures';
 
 const SNOW = '#f3f7fb';
@@ -141,17 +141,21 @@ function trailerLights(trailer) {
   };
 }
 
-export function applyChristmas({ scene, world, trailer, hemi, mobile, reduce, logoColor }) {
+// Async only so it can yield between the canvas-painting steps (no step waits on the network).
+export async function applyChristmas({ scene, world, trailer, hemi, mobile, reduce, logoColor }) {
   const { grass, gravel, foliage } = world.parts;
 
   // Snow on the ground and the shoulders (the textures keep their scroll logic).
   paintSnowField(grass);
+  await yieldMain();
   paintSnowShoulder(gravel);
+  await yieldMain();
   // Bright snow bounces light back up under the rig.
   hemi.groundColor.set('#9eabb9');
 
   // Plough windrows along both pavement edges.
   const driftTex = roadDriftTexture();
+  await yieldMain();
   const DRIFT_TILE = 30;
   driftTex.repeat.set(1, ROAD_LEN / DRIFT_TILE);
   const driftMat = new THREE.MeshStandardMaterial({
@@ -193,7 +197,9 @@ export function applyChristmas({ scene, world, trailer, hemi, mobile, reduce, lo
   // Trailer: holiday wrap on the sides and rear doors, snow on the roof, string lights around the box.
   const { sideMat, rearMat } = trailer.userData;
   const sideTex = christmasTrailerSide(null);
+  await yieldMain();
   const rearTex = christmasTrailerRear(null);
+  await yieldMain();
   if (sideMat) { sideMat.map?.dispose(); sideMat.map = sideTex; sideMat.color.set('#ececea'); sideMat.needsUpdate = true; }
   if (rearMat) { rearMat.map?.dispose(); rearMat.map = rearTex; rearMat.needsUpdate = true; }
   if (logoColor) loadImage(logoColor).then((img) => { sideTex.redraw(img); rearTex.redraw(img); }).catch(() => {});
@@ -212,6 +218,7 @@ export function applyChristmas({ scene, world, trailer, hemi, mobile, reduce, lo
   trailer.add(roof);
   const updateLights = trailerLights(trailer);
 
+  await yieldMain();
   // Falling snow around the camera.
   const flakes = snowfall(mobile ? 1600 : 4500);
   scene.add(flakes);

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import MultiStepForm from '@/components/MultiStepForm';
 import Accordion from '@/components/Accordion';
 import { DryVanIcon, DropHookIcon, PartialLoadIcon } from '@/components/ServiceIcons';
@@ -6,12 +7,15 @@ import { DryVanIcon, DropHookIcon, PartialLoadIcon } from '@/components/ServiceI
 const SERVICE_ICONS = [DryVanIcon, PartialLoadIcon, DropHookIcon];
 import { CheckIcon, InstagramIcon, FacebookIcon, MailIcon, PinIcon, PhoneIcon, Star } from '@/components/Icons';
 import { ADDRESS, EMAIL, FACEBOOK, INSTAGRAM, PHONE_MAIN, SMS_CONSENT } from '@/lib/site';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata = {
-  title: { absolute: 'Reliable Logistics Solutions by Joshua Meuzelaar LLC - Your Trusted Partner in Freight Transportation' },
+export const metadata = pageMeta({
+  title: 'Owner Operator & CDL-A Truck Driver Jobs | Joshua Meuzelaar LLC',
+  absoluteTitle: true,
   description:
-    'Dry van hauling you can trust. Joshua Meuzelaar LLC partners with owner-operators and drivers across the US — weekly pay, 24/7 support, no touch freight.',
-};
+    'Dry van owner operator and CDL-A truck driver jobs across the 48 states. Owner operators keep 88% of gross, weekly pay every Friday, no touch freight, 24/7 dispatch.',
+  path: '/',
+});
 
 const SERVICES = [
   ['Dry Van', 'Our skilled drivers excel in providing the highly sought-after Dry Van services. This solution enables the efficient, long-distance transportation of goods, delivering them directly to warehouses or end recipients. By offering this popular option, we ensure your cargo reaches its destination safely and reliably.'],
@@ -132,8 +136,8 @@ export default function Home() {
         <div className="container">
           <div className="glass panel split" data-reveal>
             <div className="photo-pair">
-              <img src="/images/truck-sunset.webp" alt="Joshua Meuzelaar truck on the highway at sunset" width="1400" height="933" loading="lazy" />
-              <img src="/images/truck-front.webp" alt="Joshua Meuzelaar tractor at golden hour" width="1024" height="1024" loading="lazy" />
+              <Image src="/images/truck-sunset.webp" alt="Joshua Meuzelaar truck on the highway at sunset" width={1400} height={933} sizes="(min-width: 900px) 300px, 46vw" />
+              <Image src="/images/truck-front.webp" alt="Joshua Meuzelaar tractor at golden hour" width={1024} height={1024} sizes="(min-width: 900px) 300px, 46vw" />
             </div>
             <div>
               <p className="eyebrow">On time, every time</p>
@@ -158,7 +162,7 @@ export default function Home() {
             <div className="reviews-grid">
               {REVIEWS.map(([q, who, img]) => (
                 <figure className="review" key={who} style={{ margin: 0 }}>
-                  <div className="review__stars" aria-label="5 out of 5 stars">{[0, 1, 2, 3, 4].map((i) => <Star key={i} />)}</div>
+                  <div className="review__stars" role="img" aria-label="5 out of 5 stars">{[0, 1, 2, 3, 4].map((i) => <Star key={i} />)}</div>
                   <blockquote>{q}</blockquote>
                   <figcaption className="review__who">
                     <img src={img} alt="" width="160" height="160" loading="lazy" />
@@ -180,7 +184,7 @@ export default function Home() {
               <p>Feeling inquisitive? Have a read through some of our FAQs or contact our supporters for help.</p>
             </div>
             <div className="faq-grid">
-              <img className="faq-img" src="/images/support-agent.webp" alt="Joshua Meuzelaar support team member on a headset" width="1400" height="933" loading="lazy" />
+              <Image className="faq-img" src="/images/support-agent.webp" alt="Joshua Meuzelaar support team member on a headset" width={1400} height={933} sizes="(min-width: 960px) 420px, 92vw" />
               <Accordion items={FAQ} />
             </div>
           </div>

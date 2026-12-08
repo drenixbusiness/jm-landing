@@ -1,0 +1,101 @@
+no,keyword,cluster,intent,priority,target_page,source
+1,owner operator jobs,Owner operator — core,job search,P1,/owner-operators,autocomplete+trends
+2,owner operator jobs near me,Owner operator — core,job search,P1,/owner-operators,autocomplete
+3,owner operator trucking jobs,Owner operator — core,job search,P1,/owner-operators,autocomplete
+4,owner operator trucking companies,Owner operator — core,company comparison,P1,/owner-operators,autocomplete+trends
+5,owner operator trucking companies hiring,Owner operator — core,job search,P1,/owner-operators,autocomplete
+6,trucking companies hiring owner operators,Owner operator — core,job search,P1,/owner-operators,autocomplete
+7,lease on owner operator,Owner operator — core,job search,P1,/owner-operators,autocomplete
+8,lease on owner operator jobs,Owner operator — core,job search,P1,/owner-operators,autocomplete
+9,lease on owner operator companies,Owner operator — core,company comparison,P2,/owner-operators,autocomplete
+10,lease operator trucking companies,Owner operator — core,company comparison,P2,/owner-operators,autocomplete
+11,dry van owner operator,Owner operator — core,job search,P1,/owner-operators,autocomplete
+12,dry van owner operator jobs,Owner operator — core,job search,P1,/owner-operators,autocomplete
+13,dry van owner operator companies,Owner operator — core,company comparison,P2,/owner-operators,autocomplete
+14,owner operator trucking companies usa,Owner operator — core,company comparison,P2,/owner-operators,autocomplete
+15,owner operator percentage pay,Owner operator — core,pay,P1,/owner-operators,autocomplete
+16,owner operator pay package,Owner operator — core,pay,P2,/owner-operators,autocomplete
+17,owner operator jobs no trailer fee,Owner operator — core,job search,P2,/owner-operators,USP (no autocomplete)
+18,owner operator no escrow,Owner operator — core,job search,P2,/owner-operators,USP (no autocomplete)
+19,non forced dispatch owner operator,Owner operator — core,job search,P2,/owner-operators,USP (no autocomplete)
+20,best trucking companies for owner operators,Owner operator — comparison,company comparison,P1,blog: best-owner-operator-companies,autocomplete+trends
+21,best paying trucking companies for owner operators,Owner operator — comparison,company comparison,P1,blog: best-owner-operator-companies,autocomplete
+22,good trucking companies for owner operators,Owner operator — comparison,company comparison,P2,blog: best-owner-operator-companies,autocomplete
+23,top 10 trucking companies for owner operators,Owner operator — comparison,company comparison,P2,blog: best-owner-operator-companies,autocomplete
+24,what is the best owner operator company to work for,Owner operator — comparison,company comparison,P2,blog: best-owner-operator-companies,autocomplete
+25,owner operator jobs in texas,Owner operator — states,job search,P1,state section / future state page,autocomplete
+26,owner operator jobs in florida,Owner operator — states,job search,P1,state section / future state page,autocomplete
+27,owner operator jobs in georgia,Owner operator — states,job search,P2,state section / future state page,autocomplete
+28,owner operator jobs in nc,Owner operator — states,job search,P2,state section / future state page,autocomplete
+29,owner operator jobs ohio,Owner operator — states,job search,P2,state section / future state page,autocomplete
+30,owner operator jobs in arizona,Owner operator — states,job search,P2,state section / future state page,autocomplete
+31,owner operator jobs dallas tx,Owner operator — states,job search,P2,state section / future state page,autocomplete
+32,owner operator jobs houston tx,Owner operator — states,job search,P2,state section / future state page,autocomplete
+33,owner operator jobs charlotte nc,Owner operator — states,job search,P3,state section / future state page,autocomplete
+34,owner operator trucking companies in texas,Owner operator — states,company comparison,P2,state section / future state page,autocomplete
+35,cdl a jobs,Company driver — core,job search,P1,/trucks (+ future /cdl-a-truck-driver-jobs),autocomplete+trends
+36,cdl jobs,Company driver — core,job search,P1,/trucks (+ future /cdl-a-truck-driver-jobs),autocomplete+trends
+37,class a cdl jobs,Company driver — core,job search,P1,/trucks (+ future /cdl-a-truck-driver-jobs),autocomplete
+38,truck driver jobs,Company driver — core,job search,P1,/trucks (+ future /cdl-a-truck-driver-jobs),autocomplete+trends
+39,truck driving jobs,Company driver — core,job search,P1,/trucks (+ future /cdl-a-truck-driver-jobs),autocomplete+trends
+40,trucking jobs,Company driver — core,job search,P1,/trucks (+ future /cdl-a-truck-driver-jobs),autocomplete+trends
+41,cdl a jobs near me,Company driver — core,job search,P1,/trucks,autocomplete
+42,cdl jobs near me,Company driver — core,job search,P1,/trucks,autocomplete
+43,truck driver jobs near me,Company driver — core,job search,P1,/trucks,autocomplete
+44,trucking jobs near me,Company driver — core,job search,P1,/trucks,autocomplete
+45,trucking companies hiring,Company driver — core,job search,P1,/trucks,autocomplete
+46,trucking companies hiring near me,Company driver — core,job search,P2,/trucks,autocomplete
+47,trucking companies hiring now,Company driver — core,job search,P2,/trucks,autocomplete
+48,otr truck driver jobs,Company driver — core,job search,P1,/trucks,autocomplete
+49,over the road truck driver jobs,Company driver — core,job search,P2,/trucks,autocomplete
+50,regional cdl jobs,Company driver — core,job search,P2,/trucks,autocomplete
+51,dedicated cdl jobs,Company driver — core,job search,P2,/trucks,autocomplete
+52,dry van truck driver jobs,Company driver — dry van,job search,P1,/trucks,autocomplete
+53,dry van cdl jobs,Company driver — dry van,job search,P1,/trucks,autocomplete
+54,dry van trucking jobs,Company driver — dry van,job search,P1,/trucks,autocomplete
+55,dry van driver jobs,Company driver — dry van,job search,P2,/trucks,autocomplete
+56,cdl a jobs in texas,Company driver — states,job search,P1,state section / future state page,autocomplete
+57,cdl a jobs in florida,Company driver — states,job search,P1,state section / future state page,autocomplete
+58,cdl a jobs in north carolina,Company driver — states,job search,P2,state section / future state page,autocomplete
+59,truck driving jobs in texas,Company driver — states,job search,P2,state section / future state page,autocomplete
+60,trucking jobs in florida,Company driver — states,job search,P2,state section / future state page,autocomplete
+61,truck driver jobs georgia,Company driver — states,job search,P2,state section / future state page,autocomplete
+62,regional cdl jobs florida,Company driver — states,job search,P3,state section / future state page,autocomplete
+63,dedicated cdl jobs florida,Company driver — states,job search,P3,state section / future state page,autocomplete
+64,regional cdl jobs atlanta,Company driver — states,job search,P3,state section / future state page,autocomplete
+65,cdl jobs houston,Company driver — states,job search,P2,state section / future state page,autocomplete
+66,truck driving jobs chicago,Company driver — states,job search,P2,state section / future state page,autocomplete
+67,truck driving jobs in illinois,Company driver — states,job search,P2,state section / future state page,trends (+160%)
+68,no touch freight cdl jobs,Benefits,job search,P1,/trucks + /owner-operators,autocomplete
+69,no touch freight trucking jobs,Benefits,job search,P2,/trucks + /owner-operators,autocomplete
+70,no touch freight truck driving jobs,Benefits,job search,P2,/trucks + /owner-operators,autocomplete
+71,guaranteed weekly pay trucking jobs,Benefits,job search,P2,/trucks + /owner-operators,autocomplete
+72,trucking weekly pay,Benefits,job search,P2,/trucks + /owner-operators,autocomplete
+73,class a cdl jobs near me,Company driver — near me,job search,P2,/trucks,autocomplete
+74,cdl a jobs hiring near me,Company driver — near me,job search,P2,/trucks,autocomplete
+75,otr truck driver jobs near me,Company driver — near me,job search,P2,/trucks,autocomplete
+76,regional cdl jobs near me,Company driver — near me,job search,P3,/trucks,autocomplete
+77,dedicated cdl jobs near me,Company driver — near me,job search,P3,/trucks,autocomplete
+78,trucking jobs that pay $3000 a week,Benefits,pay,P3,/trucks + /owner-operators,autocomplete
+79,cdl dedicated truck driver jobs,Company driver — core,job search,P3,/trucks,trends (+200%)
+80,how much do owner operators make,Blog — pay,informational,P1,blog: owner-operator-pay,autocomplete
+81,how much do owner operators make a week,Blog — pay,informational,P1,blog: owner-operator-pay,autocomplete
+82,how much do owner operators make per mile,Blog — pay,informational,P2,blog: owner-operator-pay,autocomplete
+83,how much do owner operators make after expenses,Blog — pay,informational,P2,blog: owner-operator-pay,autocomplete
+84,owner operator pay per mile,Blog — pay,informational,P1,blog: owner-operator-pay,autocomplete
+85,owner operator pay after expenses,Blog — pay,informational,P2,blog: owner-operator-pay,autocomplete
+86,what percentage do owner operators make,Blog — pay,informational,P2,blog: owner-operator-pay,autocomplete
+87,dry van owner operator salary,Blog — pay,informational,P2,blog: owner-operator-pay,autocomplete
+88,how to become an owner operator,Blog — guides,informational,P1,blog: how-to-become-owner-operator,autocomplete
+89,how to become an owner operator truck driver,Blog — guides,informational,P2,blog: how-to-become-owner-operator,autocomplete
+90,how to become an owner operator in trucking,Blog — guides,informational,P2,blog: how-to-become-owner-operator,autocomplete
+91,lease on owner operator agreement,Blog — guides,informational,P2,blog: lease-on-agreement,autocomplete
+92,lease on owner operator contract,Blog — guides,informational,P3,blog: lease-on-agreement,autocomplete
+93,do truck drivers get paid weekly,Blog — guides,informational,P3,blog: weekly-pay,autocomplete
+94,how much do truck drivers make weekly,Blog — guides,informational,P2,blog: weekly-pay,autocomplete
+95,average weekly pay for truck drivers,Blog — guides,informational,P3,blog: weekly-pay,autocomplete
+96,joshua meuzelaar llc,Brand / local,brand,P1,/,brand
+97,joshua meuzelaar trucking,Brand / local,brand,P1,/,brand
+98,trucking company in illinois,Brand / local,local,P2,/about,autocomplete
+99,trucking companies in illinois hiring,Brand / local,local,P2,/about,autocomplete
+100,trucking company in chicago illinois,Brand / local,local,P3,/about,autocomplete

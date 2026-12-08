@@ -1,6 +1,7 @@
 import { EMAIL } from '@/lib/site';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata = { title: 'Privacy Policy', description: 'How Joshua Meuzelaar LLC collects, uses, and safeguards your information.' };
+export const metadata = pageMeta({ title: 'Privacy Policy', description: 'How Joshua Meuzelaar LLC collects, uses, and safeguards your information.', path: '/privacy-policy' });
 
 export default function Privacy() {
   return (

@@ -128,7 +128,7 @@ function TruckCard({ t, eager, onOpen }) {
           </>
         ) : (
           <div className="tcard__empty">
-            <img src="/assets/jm-mark-white.png" alt="" width="896" height="451" />
+            <img src="/assets/jm-mark-white.webp" alt="" width="223" height="112" loading="lazy" />
             <span>PHOTOS COMING SOON</span>
           </div>
         )}

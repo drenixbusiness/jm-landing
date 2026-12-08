@@ -8,10 +8,11 @@ html[data-theme='christmas'] .xmas-logo { display: block; position: absolute; in
 /* max-width: none — the global `svg { max-width: 100% }` would squeeze the garland to the logo width. */
 .xmas-garland { position: absolute; overflow: visible; max-width: none; max-height: none; }
 .xmas-hat { max-width: none; }
-.xmas-bulb { filter: drop-shadow(0 0 2.5px var(--c)); animation: xmasTwinkle 1.6s ease-in-out infinite alternate; }
+/* Only opacity animates: an animated filter repaints every frame; a static glow + opacity is cheap. */
+.xmas-bulb { filter: drop-shadow(0 0 3px var(--c)); animation: xmasTwinkle 1.6s ease-in-out infinite alternate; }
 @keyframes xmasTwinkle {
-  0% { opacity: 0.45; filter: drop-shadow(0 0 0 var(--c)); }
-  100% { opacity: 1; filter: drop-shadow(0 0 4px var(--c)); }
+  0% { opacity: 0.45; }
+  100% { opacity: 1; }
 }
 .xmas-hat {
   position: absolute;
